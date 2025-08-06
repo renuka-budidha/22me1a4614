@@ -1,23 +1,20 @@
-import logo from './logo.svg';
-import './App.css';
+import React, { useState } from "react";
+import UrlShortener from "./components/UrlShortener";
+import UrlList from "./components/UrlList";
+import './App.css'; // Don't forget this!
 
 function App() {
+  const [urls, setUrls] = useState([]);
+
+  const addShortUrl = (original, short) => {
+    setUrls(prev => [...prev, { original, short }]);
+  };
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div className="app-container">
+      <h2>React URL Shortener</h2>
+      <UrlShortener onShorten={addShortUrl} />
+      <UrlList urls={urls} />
     </div>
   );
 }
